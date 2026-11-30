@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.10)
-project(chess-engine LANGUAGES C)
+project(chess-engine)
 
 set(SOURCES
 	src/main.c

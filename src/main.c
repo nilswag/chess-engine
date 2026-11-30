@@ -2,12 +2,12 @@
 
 int main()
 {
-    TRACE("Hello World!");
-    DEBUG("Hello World!");
-    INFO("Hello World!");
-    WARN("Hello World!");
-    ERROR("Hello World!");
-    FATAL("Hello World!");
+    LOG_TRACE("Hello World!");
+    LOG_DEBUG("Hello World!");
+    LOG_INFO("Hello World!");
+    LOG_WARN("Hello World!");
+    LOG_ERROR("Hello World!");
+    LOG_FATAL("Hello World!");
 
     return 0;
 }

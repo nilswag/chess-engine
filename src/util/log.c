@@ -12,7 +12,7 @@ static void timestamp(char* buf, size_t buf_size)
     snprintf(buf, buf_size, "%02d:%02d:%02d", c->tm_hour, c->tm_min, c->tm_sec);
 }
 
-void log_out(LogLevel level, const char* file, int line, const char* fmt, ...)
+void log_out(LogLevel level, const char* fmt, ...)
 {
     if (level < 0 || level >= LOG_LEVEL_N) return;
 
@@ -22,10 +22,8 @@ void log_out(LogLevel level, const char* file, int line, const char* fmt, ...)
 
     char buf[9];
     timestamp(buf, sizeof(buf));
-    fprintf(out, "%s%s %s:%-3d %s%-5s%s ",
+    fprintf(out, "%s%s %s%-5s%s ",
         FG_GRAY, buf,
-        file,
-        line,
         colors[level], prefixes[level],
         COLOR_RESET
     );
