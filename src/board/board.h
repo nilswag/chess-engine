@@ -56,6 +56,17 @@ typedef enum
 
 void load_fen(Board* board, const char* fen_str);
 
+
+static inline uint64_t board_north(uint64_t index)      { return index + 1; }
+static inline uint64_t board_north_east(uint64_t index) { return index + 9; }
+static inline uint64_t board_east(uint64_t index)       { return index + 8; }
+static inline uint64_t board_south_east(uint64_t index) { return index + 7; }
+static inline uint64_t board_south(uint64_t index)      { return index - 1; }
+static inline uint64_t board_south_west(uint64_t index) { return index - 9; }
+static inline uint64_t board_west(uint64_t index)       { return index - 8; }
+static inline uint64_t board_north_west(uint64_t index) { return index - 7; }
+
+
 static inline uint64_t board_get_piece_bb(Board* board, PieceType type) { return board->pieces[type]; }
 
 static inline uint64_t board_get_pawns(Board* board)         { return board->pieces[PIECE_TYPE_PAWN]; }
@@ -81,12 +92,3 @@ static inline uint64_t board_get_black_queens(Board* board)  { return board->pie
 static inline uint64_t board_get_king(Board* board)          { return board->pieces[PIECE_TYPE_KING]; }
 static inline uint64_t board_get_white_king(Board* board)    { return board->pieces[PIECE_TYPE_KING] & board->pieces[PIECE_TYPE_WHITE]; }
 static inline uint64_t board_get_black_king(Board* board)    { return board->pieces[PIECE_TYPE_KING] & board->pieces[PIECE_TYPE_BLACK]; }
-
-static inline uint64_t board_north(uint64_t index)      { return index + 1; }
-static inline uint64_t board_north_east(uint64_t index) { return index + 9; }
-static inline uint64_t board_east(uint64_t index)       { return index + 8; }
-static inline uint64_t board_south_east(uint64_t index) { return index + 7; }
-static inline uint64_t board_south(uint64_t index)      { return index - 1; }
-static inline uint64_t board_south_west(uint64_t index) { return index - 9; }
-static inline uint64_t board_west(uint64_t index)       { return index - 8; }
-static inline uint64_t board_north_west(uint64_t index) { return index - 7; }
