@@ -19,7 +19,6 @@ typedef struct
     // using LERF (little endian rank-file) mapping
     uint64_t pieces[PIECE_TYPE_N];
     uint64_t occupied;
-    uint64_t empty;
 } Board;
 
 #define A_FILE        0x0101010101010101ULL
